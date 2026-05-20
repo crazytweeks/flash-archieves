@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "types": ["vitest/globals", "@types/node"],
+    "noEmit": true,
+    "rootDir": "..",
+    "baseUrl": "."
+  },
+  "include": ["./**/*.ts", "./**/*.tsx", "../src/**/*.ts"],
+  "exclude": ["node_modules"]
+}

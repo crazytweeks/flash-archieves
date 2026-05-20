@@ -1,0 +1,26 @@
+import type React from "react";
+import { Fragment } from "react";
+import { ImageMedia } from "./ImageMedia";
+import type { Props } from "./types";
+import { VideoMedia } from "./VideoMedia";
+
+export const Media: React.FC<Props> = (props) => {
+	const { className, htmlElement = "div", resource } = props;
+
+	const isVideo =
+		typeof resource === "object" && resource?.mimeType?.includes("video");
+	// biome-ignore lint/suspicious/noExplicitAny: TODO: Later Problem
+	const Tag = (htmlElement as any) || Fragment;
+
+	return (
+		<Tag
+			{...(htmlElement !== null
+				? {
+						className,
+					}
+				: {})}
+		>
+			{isVideo ? <VideoMedia {...props} /> : <ImageMedia {...props} />}
+		</Tag>
+	);
+};

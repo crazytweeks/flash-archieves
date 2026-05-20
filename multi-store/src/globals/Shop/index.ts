@@ -1,0 +1,1 @@
+export { ShopGlobal } from "./config";

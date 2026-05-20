@@ -1,0 +1,38 @@
+import type { DBFieldAttribute } from 'better-auth/db';
+import type { Field } from 'payload';
+import type { FieldRule } from '../../../types';
+import { filterProps, getValidFieldPropertyKeysForType } from './filter-properties';
+
+function getRuleBasedFieldProperties(
+  { field }: { field: DBFieldAttribute },
+  fieldRules: FieldRule[] = []
+): Record<string, unknown> {
+  return fieldRules.reduce<Record<string, unknown>>((acc, rule) => {
+    const conditionMatch = !rule.condition || rule.condition(field);
+    if (conditionMatch) {
+      Object.assign(acc, rule.transform(field));
+    }
+    return acc;
+  }, {});
+}
+
+export const getAdditionalFieldProperties = ({
+  field,
+  fieldKey,
+  fieldRules = [],
+  additionalProperties = {},
+}: {
+  field: DBFieldAttribute;
+  fieldKey: string;
+  fieldRules?: FieldRule[];
+  additionalProperties?: {
+    [key: string]: (field: DBFieldAttribute) => Partial<Field>;
+  };
+}): Partial<Field> => {
+  const ruleProps = getRuleBasedFieldProperties({ field }, fieldRules);
+  const specificProps = additionalProperties[fieldKey]?.(field) ?? {};
+  const mergedProps = { ...ruleProps, ...specificProps };
+  const type = (mergedProps.type || field.type) as Field['type'];
+  const validFieldPropertyKeysForType = getValidFieldPropertyKeysForType(type as string);
+  return filterProps(mergedProps as any, validFieldPropertyKeysForType as any);
+};

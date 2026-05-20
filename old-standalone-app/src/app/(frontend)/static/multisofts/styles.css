@@ -1,0 +1,114 @@
+/*
+ * Multisoft Solutions – HeroUI Theme
+ * Premium Tech / Hardware Brand Theme
+ * Supports Light + Dark with high contrast, clarity, and depth
+ */
+
+:root,
+.light,
+.default,
+[data-theme="light"],
+[data-theme="default"] {
+  /* ===== Core Accent ===== */
+  --accent: oklch(55% 0.25 185);
+  --accent-foreground: oklch(99.11% 0 0);
+  --focus: oklch(55% 0.25 185);
+
+  /* ===== Base Colors ===== */
+  --background: oklch(97.02% 0.0096 185);
+  --foreground: oklch(21.03% 0.0059 185);
+
+  --surface: oklch(100% 0.0048 185);
+  --surface-foreground: oklch(21.03% 0.0059 185);
+
+  --default: oklch(94% 0.0096 185);
+  --default-foreground: oklch(21.03% 0.0059 185);
+
+  --overlay: oklch(100% 0.0029 185);
+  --overlay-foreground: oklch(21.03% 0.0059 185);
+
+  /* ===== Borders & Dividers ===== */
+  --border: oklch(90% 0.0096 185);
+  --separator: oklch(92% 0.0096 185);
+  --segment: oklch(100% 0.0096 185);
+  --segment-foreground: oklch(21.03% 0.0059 185);
+
+  /* ===== Fields ===== */
+  --field-background: oklch(100% 0.0048 185);
+  --field-foreground: oklch(21.03% 0.0059 185);
+  --field-placeholder: oklch(60% 0.015 185);
+
+  /* ===== Muted & Scroll ===== */
+  --muted: oklch(60% 0.015 185);
+  --scrollbar: oklch(87.1% 0.0096 185);
+
+  /* ===== Status ===== */
+  --success: oklch(73.29% 0.1972 142.55);
+  --success-foreground: oklch(21.03% 0.0059 142.55);
+
+  --warning: oklch(78.19% 0.1615 64.07);
+  --warning-foreground: oklch(21.03% 0.0059 64.07);
+
+  --danger: oklch(65.32% 0.2373 17.48);
+  --danger-foreground: oklch(99.11% 0 0);
+
+  /* ===== Radius ===== */
+  --radius: 0;
+  --field-radius: 0.5rem;
+
+  /* ===== Typography ===== */
+  --font-sans: var(--font-varela-round);
+
+  /* ===== Elevation ===== */
+  --elevation-1: 0 8px 24px oklch(0% 0 0 / 0.08);
+
+  /* ===== Optional Secondary Accent ===== */
+  --secondary: oklch(72% 0.18 75);
+}
+
+/* ================= DARK MODE ================= */
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent: oklch(55% 0.25 185);
+  --accent-foreground: oklch(99.11% 0 0);
+  --focus: oklch(55% 0.25 185);
+
+  --background: oklch(12% 0.0096 185);
+  --foreground: oklch(99.11% 0 0);
+
+  --surface: oklch(21% 0.0192 185);
+  --surface-foreground: oklch(99.11% 0 0);
+
+  --default: oklch(27.4% 0.0096 185);
+  --default-foreground: oklch(99.11% 0 0);
+
+  --overlay: oklch(24% 0.02 185);
+  --overlay-foreground: oklch(99.11% 0 0);
+
+  --border: oklch(28% 0.0096 185);
+  --separator: oklch(25% 0.0096 185);
+
+  --segment: oklch(39.64% 0.0096 185);
+  --segment-foreground: oklch(99.11% 0 0);
+
+  --field-background: oklch(24% 0.02 185);
+  --field-foreground: oklch(99.11% 0 0);
+  --field-placeholder: oklch(60% 0.015 185);
+
+  --muted: oklch(60% 0.015 185);
+  --scrollbar: oklch(70.5% 0.0096 185);
+
+  --success: oklch(73.29% 0.1972 142.55);
+  --success-foreground: oklch(21.03% 0.0059 142.55);
+
+  --warning: oklch(82.03% 0.1415 68.08);
+  --warning-foreground: oklch(21.03% 0.0059 68.08);
+
+  --danger: oklch(59.4% 0.2005 16.37);
+  --danger-foreground: oklch(99.11% 0 0);
+
+  --elevation-1: 0 8px 24px oklch(0% 0 0 / 0.35);
+}

@@ -1,0 +1,297 @@
+#!/usr/bin/env bash
+
+# Flash Lightning - Management Script
+# Provides an interactive menu to manage Database, Mail, Redis, and S3
+
+set -euo pipefail
+
+# Colors for better UI
+CYAN='\033[0;36m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+BOLD='\033[1m'
+NC='\033[0m'
+
+# first load .env file
+if [ -f .env ]; then
+    set -a
+    source .env
+    set +a
+fi
+
+# Check for bun
+if ! command -v bun &> /dev/null; then
+    echo -e "${RED}Error: Bun is not installed.${NC}"
+    exit 1
+fi
+
+show_header() {
+    clear
+    echo -e "${CYAN}${BOLD}=========================================="
+    echo -e "      FLASH LIGHTNING MANAGEMENT"
+    echo -e "==========================================${NC}"
+}
+
+manage_database() {
+    while true; do
+        show_header
+        echo -e "${YELLOW}Database Management (MongoDB)${NC}"
+        echo -e "1) Test Connection"
+        echo -e "2) List Collections"
+        echo -e "3) Cleanup Database (Drop all collections)"
+        echo -e "4) Remove specific collection"
+        echo -e "b) Back to main menu"
+        echo -n "Select an option: "
+        read -r db_choice
+
+        case $db_choice in
+            1) (cd scripts && bun db.ts test) ;;
+            2) (cd scripts && bun db.ts list) ;;
+            3) (cd scripts && bun db.ts cleanup) ;;
+            4) 
+                echo -n "Enter collection name to remove: "
+                read -r col_name
+                (cd scripts && bun db.ts remove "$col_name")
+                ;;
+            b|B) return ;;
+            *) echo -e "${RED}Invalid option${NC}"; sleep 1 ;;
+        esac
+        echo -e "\nPress Enter to continue..."
+        read -r
+    done
+}
+
+manage_mail() {
+    while true; do
+        show_header
+        echo -e "${YELLOW}Mail Management (SMTP)${NC}"
+        echo -e "1) Test SMTP Configuration"
+        echo -e "2) Send Test Email"
+        echo -e "b) Back to main menu"
+        echo -n "Select an option: "
+        read -r mail_choice
+
+        case $mail_choice in
+            1) (cd scripts && bun mail.ts test) ;;
+            2) 
+                echo -n "Enter recipient email: "
+                read -r recipient
+                (cd scripts && bun mail.ts send "$recipient")
+                ;;
+            b|B) return ;;
+            *) echo -e "${RED}Invalid option${NC}"; sleep 1 ;;
+        esac
+        echo -e "\nPress Enter to continue..."
+        read -r
+    done
+}
+
+update_env_var() {
+    local key="$1"
+    local value="$2"
+    local env_file=".env"
+    # Ensure file ends with a newline before any append
+    if [[ -s "$env_file" ]] && [[ "$(tail -c1 "$env_file" | wc -l)" -eq 0 ]]; then
+        printf '\n' >> "$env_file"
+    fi
+    if grep -q "^${key}=" "$env_file" 2>/dev/null; then
+        sed -i "s|^${key}=.*|${key}=${value}|" "$env_file"
+    else
+        echo "${key}=${value}" >> "$env_file"
+    fi
+    export "${key}=${value}"
+    echo -e "${GREEN}✅ ${key} updated in .env${NC}"
+}
+
+manage_s3() {
+    while true; do
+        show_header
+        echo -e "${YELLOW}S3 Management${NC}"
+        echo -e "--- Bucket Ops ---"
+        echo -e "1) Test Connection / Check Default"
+        echo -e "2) List All Buckets"
+        echo -e "3) Create Bucket"
+        echo -e "4) Delete Bucket"
+        echo -e "--- Object Ops ---"
+        echo -e "5) List Objects"
+        echo -e "6) Delete Object"
+        echo -e "7) Cleanup Bucket (Delete All Objects)"
+        echo -e "8) Calculate Bucket Size"
+        echo -e "--- Permissions ---"
+        echo -e "9) Set Bucket PUBLIC"
+        echo -e "10) Set Bucket PRIVATE"
+        echo -e "11) View CORS Rules"
+        echo -e "12) Set CORS → Allow All Origins"
+        echo -e "13) Set CORS → Strict Origins"
+        echo -e "14) Remove CORS Config"
+        echo -e "--- Settings & Config ---"
+        echo -e "15) View Local Config"
+        echo -e "16) Get Bucket Region       (from server)"
+        echo -e "17) Set Endpoint URL        (current: ${YELLOW}${S3_ENDPOINT:-(not set)}${NC})"
+        echo -e "18) Toggle Force Path Style (current: ${YELLOW}${S3_FORCE_PATH_STYLE:-false}${NC})"
+        echo -e "--- Upload Limits ---"
+        echo -e "19) View Upload Size Limit  (from server policy)"
+        echo -e "20) Set Upload Size Limit   (on server via bucket policy)"
+        echo -e "21) Remove Upload Size Limit"
+        echo -e "--- Shortcuts ---"
+        echo -e "reset) Reset/Setup Default Bucket (Create + Public)"
+        echo -e "b) Back to main menu"
+        echo -n "Select an option: "
+        read -r s3_choice
+
+        case $s3_choice in
+            1) (cd scripts && bun s3.ts test) ;;
+            2) (cd scripts && bun s3.ts list-buckets) ;;
+            3) 
+                echo -n "Enter bucket name: "
+                read -r bname
+                (cd scripts && bun s3.ts create-bucket "$bname") ;;
+            4) 
+                echo -n "Enter bucket name to DELETE: "
+                read -r bname
+                (cd scripts && bun s3.ts delete-bucket "$bname") ;;
+            5) 
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts list-objects "$bname") ;;
+            6) 
+                echo -n "Enter object KEY to delete: "
+                read -r okey
+                (cd scripts && bun s3.ts delete-object "$okey") ;;
+            7) 
+                echo -n "Confirm bucket name to CLEANUP: "
+                read -r bname
+                (cd scripts && bun s3.ts cleanup-bucket "$bname") ;;
+            8) 
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts bucket-size "$bname") ;;
+            9) 
+                echo -n "Enter bucket to make PUBLIC (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts set-public "$bname") ;;
+            10) 
+                echo -n "Enter bucket to make PRIVATE (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts set-private "$bname") ;;
+            11)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts get-cors "$bname") ;;
+            12)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts set-cors-allow-all "$bname") ;;
+            13)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                echo -n "Enter allowed origins (comma-separated, e.g. https://example.com,https://app.com): "
+                read -r origins
+                (cd scripts && bun s3.ts set-cors-strict "$bname" "$origins") ;;
+            14)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts remove-cors "$bname") ;;
+            15)
+                (cd scripts && bun s3.ts show-config) ;;
+            16)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts get-bucket-region "$bname") ;;
+            17)
+                echo -n "Enter new endpoint URL (e.g. https://s3.amazonaws.com or http://localhost:9000): "
+                read -r new_endpoint
+                update_env_var "S3_ENDPOINT" "$new_endpoint" ;;
+            18)
+                if [ "${S3_FORCE_PATH_STYLE:-false}" = "true" ]; then
+                    update_env_var "S3_FORCE_PATH_STYLE" "false"
+                else
+                    update_env_var "S3_FORCE_PATH_STYLE" "true"
+                fi ;;
+            19)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts get-upload-limit "$bname") ;;
+            20)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                echo -n "Enter max upload size in MB (e.g. 100): "
+                read -r max_mb
+                if [[ "$max_mb" =~ ^[0-9]+$ ]]; then
+                    (cd scripts && bun s3.ts set-upload-limit "$bname" "$max_mb")
+                else
+                    echo -e "${RED}❌ Invalid value — must be a whole number${NC}"
+                fi ;;
+            21)
+                echo -n "Enter bucket (blank for default): "
+                read -r bname
+                (cd scripts && bun s3.ts remove-upload-limit "$bname") ;;
+            reset) (cd scripts && bun s3.ts setup-default) ;;
+            b|B) return ;;
+            *) echo -e "${RED}Invalid option${NC}"; sleep 1 ;;
+        esac
+        echo -e "\nPress Enter to continue..."
+        read -r
+    done
+}
+
+manage_redis() {
+    while true; do
+        show_header
+        echo -e "${YELLOW}Redis Management${NC}"
+        echo -e "1) Test Connection"
+        echo -e "2) Set Test Key"
+        echo -e "3) Get Test Key"
+        echo -e "b) Back to main menu"
+        echo -n "Select an option: "
+        read -r redis_choice
+
+        case $redis_choice in
+            1) (cd scripts && bun redis.ts test) ;;
+            2) 
+                echo -n "Enter key name: "
+                read -r r_key
+                echo -n "Enter value: "
+                read -r r_val
+                (cd scripts && bun redis.ts set "$r_key" "$r_val")
+                ;;
+            3) 
+                echo -n "Enter key name: "
+                read -r r_key
+                (cd scripts && bun redis.ts get "$r_key")
+                ;;
+            b|B) return ;;
+            *) echo -e "${RED}Invalid option${NC}"; sleep 1 ;;
+        esac
+        echo -e "\nPress Enter to continue..."
+        read -r
+    done
+}
+
+# Main Menu
+while true; do
+    show_header
+    echo -e "1) Manage Database"
+    echo -e "2) Manage Mail"
+    echo -e "3) Manage S3"
+    echo -e "4) Manage Redis"
+    echo -e "q) Quit"
+    echo -n "Select an option: "
+    read -r main_choice
+
+    case $main_choice in
+        1) manage_database ;;
+        2) manage_mail ;;
+        3) manage_s3 ;;
+        4) manage_redis ;;
+        q|Q) 
+            echo -e "${GREEN}Goodbye!${NC}"
+            exit 0
+            ;;
+        *) 
+            echo -e "${RED}Invalid option${NC}"
+            sleep 1
+            ;;
+    esac
+done

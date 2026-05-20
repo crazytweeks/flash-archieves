@@ -1,0 +1,558 @@
+$ cross-env NODE_OPTIONS=--no-deprecation bunx --bun biome lint ./src ./public --max-diagnostics "500"
+src/app/(frontend)/static/demo/contact/page.tsx:33:63 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    31 │             title={formBlockData.contact_multisoft.title}
+    32 │             description={formBlockData.contact_multisoft.description}
+  > 33 │             fields={formBlockData.contact_multisoft.fields as any}
+       │                                                               ^^^
+    34 │             submitLabel={formBlockData.contact_multisoft.submitLabel}
+    35 │           />
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/app/(frontend)/static/multisofts/privacy/page.tsx:16:9 lint/performance/noImgElement ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Don't use <img> element.
+  
+    14 │     <main className="flex flex-col">
+    15 │       <ContentBlock {...contentBlockData.multisoft_privacy}>
+  > 16 │         <img
+       │         ^^^^
+  > 17 │           src="/assets/multisofts/policies/uploaded_image_2_1768497608556.png"
+  > 18 │           alt="Privacy Policy Overview"
+  > 19 │           className="w-full rounded-[3rem] shadow-2xl border border-divider mb-12"
+  > 20 │         />
+       │         ^^
+    21 │       </ContentBlock>
+    22 │     </main>
+  
+  i Using the <img> can lead to slower LCP and higher bandwidth. Consider using <Image /> from next/image to automatically optimize images.
+  
+
+src/app/(frontend)/static/multisofts/terms/page.tsx:16:9 lint/performance/noImgElement ━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Don't use <img> element.
+  
+    14 │     <main className="flex flex-col">
+    15 │       <ContentBlock {...contentBlockData.multisoft_terms}>
+  > 16 │         <img
+       │         ^^^^
+  > 17 │           src="/assets/multisofts/policies/uploaded_image_3_1768497608556.png"
+  > 18 │           alt="Terms and Conditions Overview"
+  > 19 │           className="w-full rounded-[3rem] shadow-2xl border border-divider mb-12"
+  > 20 │         />
+       │         ^^
+    21 │       </ContentBlock>
+    22 │     </main>
+  
+  i Using the <img> can lead to slower LCP and higher bandwidth. Consider using <Image /> from next/image to automatically optimize images.
+  
+
+src/blocks/ArchiveBlock/Component.tsx:21:60 lint/correctness/noUnusedFunctionParameters  FIXABLE  ━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+    19 │     const payload = await getPayload({ config: configPromise })
+    20 │ 
+  > 21 │     const flattenedCategories = categories?.map((category, index) => {
+       │                                                            ^^^^^
+    22 │       // biome-ignore lint/suspicious/noArrayIndexKey: index is not used for rendering but for mapping
+    23 │       if (typeof category === 'object') return category.id
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: If this is intentional, prepend index with an underscore.
+  
+    19 19 │       const payload = await getPayload({ config: configPromise })
+    20 20 │   
+    21    │ - ····const·flattenedCategories·=·categories?.map((category,·index)·=>·{
+       21 │ + ····const·flattenedCategories·=·categories?.map((category,·_index)·=>·{
+    22 22 │         // biome-ignore lint/suspicious/noArrayIndexKey: index is not used for rendering but for mapping
+    23 23 │         if (typeof category === 'object') return category.id
+  
+
+src/blocks/ArchiveBlock/Component.tsx:22:7 suppressions/unused ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Suppression comment has no effect. Remove the suppression or make sure you are suppressing the correct rule.
+  
+    21 │     const flattenedCategories = categories?.map((category, index) => {
+  > 22 │       // biome-ignore lint/suspicious/noArrayIndexKey: index is not used for rendering but for mapping
+       │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    23 │       if (typeof category === 'object') return category.id
+    24 │       else return category
+  
+
+src/blocks/MediaBlock/Component.tsx:30:16 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    28 │   } = props
+    29 │ 
+  > 30 │   let caption: any = null
+       │                ^^^
+    31 │   if (media && typeof media === 'object') caption = media.caption
+    32 │ 
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/blocks/RelatedPosts/Component.tsx:22:26 lint/correctness/noUnusedFunctionParameters  FIXABLE  ━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+    21 │       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-stretch">
+  > 22 │         {docs?.map((doc, index) => {
+       │                          ^^^^^
+    23 │           if (typeof doc === 'string') return null
+    24 │ 
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: If this is intentional, prepend index with an underscore.
+  
+    20 20 │   
+    21 21 │         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-stretch">
+    22    │ - ········{docs?.map((doc,·index)·=>·{
+       22 │ + ········{docs?.map((doc,·_index)·=>·{
+    23 23 │             if (typeof doc === 'string') return null
+    24 24 │   
+  
+
+src/collections/Posts/hooks/populateAuthors.ts:8:71 lint/correctness/noUnusedFunctionParameters ━━━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+     6 │ // GraphQL will not return mutated user data that differs from the underlying schema
+     7 │ // So we use an alternative `populatedAuthors` field to populate the user data, hidden from the admin UI
+   > 8 │ export const populateAuthors: CollectionAfterReadHook = async ({ doc, req, req: { payload } }) => {
+       │                                                                       ^^^
+     9 │   if (doc?.authors && doc?.authors?.length > 0) {
+    10 │     const authorDocs: User[] = []
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+
+src/components/CardGrid/CardGrid.tsx:16:53 lint/correctness/noUnusedFunctionParameters ━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+    14 │ }
+    15 │ 
+  > 16 │ export const CardGrid: React.FC<CardGridProps> = ({ columns = 3, cards }) => {
+       │                                                     ^^^^^^^
+    17 │   return (
+    18 │     <section className="mx-auto max-w-7xl px-6 py-24">
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+
+src/components/CustomHero/CustomHero.tsx:43:37 lint/correctness/noUnusedFunctionParameters  FIXABLE  ━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+    42 │             <div className="flex flex-wrap gap-4">
+  > 43 │               {actions.map((action, i) => (
+       │                                     ^
+    44 │                 <Link
+    45 │                   key={action.label}
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: If this is intentional, prepend i with an underscore.
+  
+    41 41 │   
+    42 42 │               <div className="flex flex-wrap gap-4">
+    43    │ - ··············{actions.map((action,·i)·=>·(
+       43 │ + ··············{actions.map((action,·_i)·=>·(
+    44 44 │                   <Link
+    45 45 │                     key={action.label}
+  
+
+src/components/FeatureSection/FeatureSection.tsx:31:15 lint/performance/noImgElement ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Don't use <img> element.
+  
+    29 │           {variant === 'image-left' && (
+    30 │             <div className="overflow-hidden rounded-3xl shadow-2xl ring-1 ring-divider">
+  > 31 │               <img src={image} alt="" className="w-full object-cover" />
+       │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    32 │             </div>
+    33 │           )}
+  
+  i Using the <img> can lead to slower LCP and higher bandwidth. Consider using <Image /> from next/image to automatically optimize images.
+  
+
+src/components/FeatureSection/FeatureSection.tsx:52:15 lint/performance/noImgElement ━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Don't use <img> element.
+  
+    50 │           {variant === 'image-right' && (
+    51 │             <div className="overflow-hidden rounded-3xl shadow-2xl ring-1 ring-divider">
+  > 52 │               <img src={image} alt="" className="w-full object-cover" />
+       │               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    53 │             </div>
+    54 │           )}
+  
+  i Using the <img> can lead to slower LCP and higher bandwidth. Consider using <Image /> from next/image to automatically optimize images.
+  
+
+src/components/SEOHead/SEOHead.tsx:9:51 lint/correctness/noUnusedFunctionParameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+     7 │ }
+     8 │ 
+   > 9 │ export const SEOHead: React.FC<SEOHeadProps> = ({ title, description, keywords = [] }) => {
+       │                                                   ^^^^^
+    10 │   // Note: This is a placeholder component. In a real Next.js app,
+    11 │   // you would use the Metadata API in layout.tsx or page.tsx.
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+
+src/components/SEOHead/SEOHead.tsx:9:58 lint/correctness/noUnusedFunctionParameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+     7 │ }
+     8 │ 
+   > 9 │ export const SEOHead: React.FC<SEOHeadProps> = ({ title, description, keywords = [] }) => {
+       │                                                          ^^^^^^^^^^^
+    10 │   // Note: This is a placeholder component. In a real Next.js app,
+    11 │   // you would use the Metadata API in layout.tsx or page.tsx.
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+
+src/components/SEOHead/SEOHead.tsx:9:71 lint/correctness/noUnusedFunctionParameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+     7 │ }
+     8 │ 
+   > 9 │ export const SEOHead: React.FC<SEOHeadProps> = ({ title, description, keywords = [] }) => {
+       │                                                                       ^^^^^^^^
+    10 │   // Note: This is a placeholder component. In a real Next.js app,
+    11 │   // you would use the Metadata API in layout.tsx or page.tsx.
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+
+src/components/payload/BeforeDashboard/SeedButton/index.tsx:83:7 lint/a11y/useButtonType ━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Provide an explicit type prop for the button element.
+  
+    81 │   return (
+    82 │     <Fragment>
+  > 83 │       <button className="seedButton" onClick={handleClick}>
+       │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    84 │         Seed your database
+    85 │       </button>
+  
+  i The default type of a button is submit, which causes the submission of a form when placed inside a `form` element. This is likely not the behaviour that you want inside a React application.
+  
+  i Allowed button types are: submit, button or reset
+  
+
+src/components/payload/Card/index.tsx:58:26 suppressions/unused ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Suppression comment has no effect. Remove the suppression or make sure you are suppressing the correct rule.
+  
+    56 │                     return (
+    57 │                       <Fragment key={typeof category === 'object' ? category.id : index}>
+  > 58 │                         {/* biome-ignore lint/suspicious/noArrayIndexKey: fallback to index is safe here if ID is missing */}
+       │                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    59 │                         {categoryTitle}
+    60 │                         {!isLast && <Fragment>, &nbsp;</Fragment>}
+  
+
+src/components/payload/CollectionArchive/index.tsx:16:32 lint/correctness/noUnusedFunctionParameters  FIXABLE  ━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+    14 │       <div>
+    15 │         <div className="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-12 gap-y-4 gap-x-4 lg:gap-y-8 lg:gap-x-8 xl:gap-x-8">
+  > 16 │           {posts?.map((result, index) => {
+       │                                ^^^^^
+    17 │             if (typeof result === 'object' && result !== null) {
+    18 │               return (
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+  i Unsafe fix: If this is intentional, prepend index with an underscore.
+  
+    14 14 │         <div>
+    15 15 │           <div className="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-12 gap-y-4 gap-x-4 lg:gap-y-8 lg:gap-x-8 xl:gap-x-8">
+    16    │ - ··········{posts?.map((result,·index)·=>·{
+       16 │ + ··········{posts?.map((result,·_index)·=>·{
+    17 17 │               if (typeof result === 'object' && result !== null) {
+    18 18 │                 return (
+  
+
+src/components/payload/Link/index.tsx:90:53 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    88 │   return (
+    89 │     <Link href={href || url || ''} {...newTabProps} className={className}>
+  > 90 │       <Button size={size} variant={mappedVariant as any}>
+       │                                                     ^^^
+    91 │         {label && label}
+    92 │         {children && children}
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/components/payload/Media/ImageMedia/index.tsx:67:14 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    66 │     width = fullWidth!
+  > 67 │     height = fullHeight!
+       │              ^^^^^^^^^^^
+    68 │     alt = altFromResource || ''
+    69 │ 
+  
+
+src/components/payload/Media/ImageMedia/index.tsx:66:13 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    64 │     const { alt: altFromResource, height: fullHeight, url, width: fullWidth } = resource
+    65 │ 
+  > 66 │     width = fullWidth!
+       │             ^^^^^^^^^^
+    67 │     height = fullHeight!
+    68 │     alt = altFromResource || ''
+  
+
+src/components/payload/RichText/index.tsx:28:33 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Forbidden non-null assertion.
+  
+    27 │ const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
+  > 28 │   const { value, relationTo } = linkNode.fields.doc!
+       │                                 ^^^^^^^^^^^^^^^^^^^^
+    29 │   if (typeof value !== 'object') {
+    30 │     throw new Error('Expected value to be an object')
+  
+
+src/fields/color/colorPicker.tsx:52:3 lint/correctness/noUnusedFunctionParameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+    50 │     '#F43F5E',
+    51 │   ],
+  > 52 │   className,
+       │   ^^^^^^^^^
+    53 │   showColorPicker = true,
+    54 │   gridView = true,
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+
+src/fields/color/colorPicker.tsx:53:3 lint/correctness/noUnusedFunctionParameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This parameter is unused.
+  
+    51 │   ],
+    52 │   className,
+  > 53 │   showColorPicker = true,
+       │   ^^^^^^^^^^^^^^^
+    54 │   gridView = true,
+    55 │   baseColors = [
+  
+  i Unused parameters might be the result of an incomplete refactoring.
+  
+
+src/heros/PostHero/index.tsx:30:22 suppressions/unused ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Suppression comment has no effect. Remove the suppression or make sure you are suppressing the correct rule.
+  
+    28 │                 return (
+    29 │                   <React.Fragment key={typeof category === 'object' ? category.id : index}>
+  > 30 │                     {/* biome-ignore lint/suspicious/noArrayIndexKey: fallback to index is safe here if ID is missing */}
+       │                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    31 │                     {titleToUse}
+    32 │                     {!isLast && <React.Fragment>, &nbsp;</React.Fragment>}
+  
+
+src/payload-types.ts:281:15 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    279 │       type: string
+    280 │       children: {
+  > 281 │         type: any
+        │               ^^^
+    282 │         version: number
+    283 │         [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:404:17 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    402 │         type: string
+    403 │         children: {
+  > 404 │           type: any
+        │                 ^^^
+    405 │           version: number
+    406 │           [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:472:15 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    470 │       type: string
+    471 │       children: {
+  > 472 │         type: any
+        │               ^^^
+    473 │         version: number
+    474 │         [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:543:15 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    541 │       type: string
+    542 │       children: {
+  > 543 │         type: any
+        │               ^^^
+    544 │         version: number
+    545 │         [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:594:21 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    592 │             type: string
+    593 │             children: {
+  > 594 │               type: any
+        │                     ^^^
+    595 │               version: number
+    596 │               [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:652:15 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    650 │       type: string
+    651 │       children: {
+  > 652 │         type: any
+        │               ^^^
+    653 │         version: number
+    654 │         [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:688:15 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    686 │       type: string
+    687 │       children: {
+  > 688 │         type: any
+        │               ^^^
+    689 │         version: number
+    690 │         [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:745:25 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    743 │                 type: string
+    744 │                 children: {
+  > 745 │                   type: any
+        │                         ^^^
+    746 │                   version: number
+    747 │                   [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:828:15 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    826 │       type: string
+    827 │       children: {
+  > 828 │         type: any
+        │               ^^^
+    829 │         version: number
+    830 │         [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:860:21 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    858 │             type: string
+    859 │             children: {
+  > 860 │               type: any
+        │                     ^^^
+    861 │               version: number
+    862 │               [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:1969:15 lint/suspicious/noExplicitAny ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected any. Specify a different type.
+  
+    1967 │       type: string
+    1968 │       children: {
+  > 1969 │         type: any
+         │               ^^^
+    1970 │         version: number
+    1971 │         [k: string]: unknown
+  
+  i any disables many type checking rules. Its use should be avoided.
+  
+
+src/payload-types.ts:69:11 lint/complexity/noBannedTypes ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Don't use '{}' as a type.
+  
+    67 │     'payload-mcp-api-keys': PayloadMcpApiKeyAuthOperations
+    68 │   }
+  > 69 │   blocks: {}
+       │           ^^
+    70 │   collections: {
+    71 │     users: User
+  
+  i '{}' accepts any non-nullish value, including non-object primitives like '123' and 'true'.
+    - If you want a type meaning "any arbitrary object", use 'object' instead.
+    - If you want a type meaning "any value", use 'unknown' instead.
+    - If you want a type meaning "an object whose properties cannot be used", use '{ [k: keyof any]: never }' or 'Record<keyof any, never>' instead.
+    - If you want a type meaning "an object that cannot contain any properties whatsoever", use '{ [uniqueSymbol]?: never }' with an unexported unique symbol in the same file.
+  
+  i If that's really what you want, use an inline disable comment.
+  
+
+Checked 325 files in 23ms. No fixes applied.
+Found 37 warnings.
